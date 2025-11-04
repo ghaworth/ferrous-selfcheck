@@ -8,9 +8,9 @@ Cargo.lock
 *.hex
 
 # IDE
-.vscode/
 .idea/
-*.code-workspace
+*.iws
+*.ipr
 
 # OS
 .DS_Store
@@ -19,4 +19,3 @@ Thumbs.db
 # Embedded debug
 probe-run.log
 defmt.dlog
-

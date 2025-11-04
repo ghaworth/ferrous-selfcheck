@@ -1,12 +1,14 @@
 # Ferrous Systems Embedded Rust Self-Check
 
-This repo documents my self-check for the [Ferrous Systems Embedded Rust course](https://ferrous-systems.com/training/embedded-rust-individual/). It implements a multi-threaded TCP message queue in Rust, parsing `PUBLISH`/`RETRIEVE` commands in a safe, thread-safe way.
+This repo documents my self-check for the [Ferrous Systems Embedded Rust course](https://ferrous-systems.com/training/embedded-rust-individual/).
 
 ## Overview
-- **Parser**: `protocol` crate parses plain-text protocol with custom errors (e.g., `MissingNewline`, `TrailingData`).
-- **Server**: `server` crate listens on `127.0.0.1:7878`, handles multiple clients via `Arc<Mutex<VecDeque<String>>>`.
-- **Tests**: 11 unit tests for edge cases (e.g., empty payloads, unknown commands).
+- **Parser**: `protocol` crate with 11 unit tests.
+- **Server**: `server` crate with thread-safe `Arc<Mutex<VecDeque<String>>>`.
 
-Built with Rust 1.75+ (edition 2021).
-
-## Structure
+## Run
+```bash
+cargo test -p protocol
+cargo run --bin server
+echo "PUBLISH hello" | nc 127.0.0.1 7878
+echo "RETRIEVE" | nc 127.0.0.1 7878
