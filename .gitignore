@@ -1,0 +1,22 @@
+# Rust
+target/
+Cargo.lock
+
+# Build artifacts
+*.elf
+*.bin
+*.hex
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Embedded debug
+probe-run.log
+defmt.dlog
+
